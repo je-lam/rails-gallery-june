@@ -1,0 +1,21 @@
+<h1>Admin Dashboard</h1>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <h2><%= @pending_submissions_count %></h2>
+    <p>Pending submissions</p>
+    <%= link_to "Review", admin_exhibition_submissions_path %>
+  </div>
+  <div class="stat-card">
+    <h2><%= @artists_count %></h2>
+    <p>Artists</p>
+  </div>
+  <div class="stat-card">
+    <h2><%= @artworks_count %></h2>
+    <p>Artworks</p>
+  </div>
+  <div class="stat-card">
+    <h2><%= @exhibitions_count %></h2>
+    <p>Exhibitions</p>
+  </div>
+</div>

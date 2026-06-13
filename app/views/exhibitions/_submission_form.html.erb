@@ -1,0 +1,40 @@
+<section class="exhibition-submission">
+  <h2>Submit Your Artwork</h2>
+
+  <% if @user_artworks.any? %>
+    <%= form_with model: @submission, url: exhibition_submissions_path(@exhibition), class: "form" do |form| %>
+      <% if @submission.errors.any? %>
+        <div class="form-errors">
+          <%= @submission.errors.full_messages.to_sentence %>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= form.label :artwork_id, "Your artwork" %>
+        <%= form.collection_select :artwork_id, @user_artworks, :id, :title, prompt: "Select artwork" %>
+      </div>
+
+      <% if @existing_submissions.present? %>
+        <ul class="submission-status-list">
+          <% @user_artworks.each do |artwork| %>
+            <% submission = @existing_submissions[artwork.id] %>
+            <% next unless submission %>
+            <li>
+              <strong><%= artwork.title %></strong>
+              <span class="muted">— <%= submission.status %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <div class="form-actions">
+        <%= form.submit "Submit for review", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="empty-state">
+      You have not created any artworks yet.
+      <%= link_to "Create an artwork", new_account_artwork_path %> to submit to this exhibition.
+    </p>
+  <% end %>
+</section>

@@ -1,0 +1,36 @@
+<% heading_tag = local_assigns.fetch(:heading_tag, :h2) %>
+<% show_artist = local_assigns.fetch(:show_artist, true) %>
+<% exhibition_display = local_assigns.fetch(:exhibition_display, :approved) %>
+<% card_url = local_assigns.fetch(:artwork_path) { artwork_path(artwork) } %>
+<% exhibition_lines = artwork_card_exhibition_lines(artwork, display: exhibition_display) %>
+
+<div class="artwork-card">
+  <%= link_to card_url, class: "artwork-card-link" do %>
+    <%= artwork_thumbnail artwork, class: "artwork-card-image" %>
+    <div class="artwork-card-body">
+      <%= content_tag heading_tag, artwork.title %>
+      <% if show_artist %>
+        <p class="muted"><%= artwork.artist.name %></p>
+      <% end %>
+      <% if local_assigns.fetch(:show_favorites, false) %>
+        <div class="artwork-card-stats">
+          <div class="artwork-card-favorites">
+            <%= image_tag "star-yellow.svg", class: "favorite-icon", alt: "" %>
+            <span><%= artwork.favorites.size %></span>
+          </div>
+          <div class="artwork-card-comments">
+            <%= image_tag "comment-icon.svg", class: "comment-icon", alt: "" %>
+            <span><%= artwork.comments.size %></span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if exhibition_lines.any? %>
+    <div class="artwork-card-exhibitions muted">
+      <span class="artwork-card-exhibitions-label">Exhibition<%= "s" if exhibition_lines.many? %>:</span>
+      <%= safe_join(exhibition_lines, ", ") %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,31 @@
+<h1>Pending Submissions</h1>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Exhibition</th>
+      <th>Artwork</th>
+      <th>Submitted by</th>
+      <th>Submitted</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @submissions.each do |submission| %>
+      <tr>
+        <td><%= submission.exhibition.title %></td>
+        <td><%= submission.artwork.title %></td>
+        <td><%= submission.submitted_by.email_address %></td>
+        <td><%= time_ago_in_words(submission.created_at) %> ago</td>
+        <td class="table-actions">
+          <%= button_to "Approve", approve_admin_exhibition_submission_path(submission), method: :patch, class: "btn btn-primary" %>
+          <%= button_to "Reject", reject_admin_exhibition_submission_path(submission), method: :patch, class: "btn btn-secondary" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @submissions.empty? %>
+  <p class="empty-state">No pending submissions.</p>
+<% end %>

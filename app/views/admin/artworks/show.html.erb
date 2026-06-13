@@ -1,0 +1,17 @@
+<h1><%= @artwork.title %></h1>
+
+<% if @artwork.image.attached? %>
+  <%= image_tag @artwork.image, class: "artwork-show-image" %>
+<% end %>
+
+<p><strong>Artist:</strong> <%= @artwork.artist.name %></p>
+
+<% if @artwork.description.present? %>
+  <p><%= simple_format @artwork.description %></p>
+<% end %>
+
+<p>
+  <%= link_to "Edit", edit_admin_artwork_path(@artwork), class: "btn btn-primary" %>
+  <%= button_to "Delete", admin_artwork_path(@artwork), method: :delete, class: "btn btn-secondary", form: { data: { turbo_confirm: "Delete this artwork? This cannot be undone." } } %>
+  <%= link_to "Back", admin_artworks_path %>
+</p>

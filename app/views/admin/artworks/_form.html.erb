@@ -1,0 +1,35 @@
+<%= form_with model: [:admin, artwork], class: "form" do |form| %>
+  <% if artwork.errors.any? %>
+    <div class="form-errors">
+      <%= artwork.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description %>
+    <%= form.text_area :description, rows: 4 %>
+  </div>
+
+  <div class="field">
+    <%= form.label :artist_id, "Artist" %>
+    <%= form.collection_select :artist_id, artists, :id, :name, prompt: "Select artist" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :image %>
+    <%= form.file_field :image, accept: "image/*" %>
+    <% if artwork.image.attached? %>
+      <p class="muted">Current image attached.</p>
+    <% end %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel", admin_artworks_path %>
+  </div>
+<% end %>

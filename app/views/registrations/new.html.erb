@@ -1,0 +1,29 @@
+<h1>Sign up</h1>
+
+<%= form_with model: @user, url: registration_path, class: "form" do |form| %>
+  <% if @user.errors.any? %>
+    <div class="form-errors">
+      <%= @user.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :email_address, "Email" %>
+    <%= form.email_field :email_address, required: true, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :password %>
+    <%= form.password_field :password, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :password_confirmation %>
+    <%= form.password_field :password_confirmation, required: true %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "Create account", class: "btn btn-primary" %>
+    <%= link_to "Sign in", new_session_path %>
+  </div>
+<% end %>

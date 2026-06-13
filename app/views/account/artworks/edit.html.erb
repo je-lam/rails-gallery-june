@@ -1,0 +1,7 @@
+<h1>Edit Artwork</h1>
+
+<%= render "form", artwork: @artwork %>
+
+<p class="artwork-delete">
+  <%= button_to "Delete artwork", account_artwork_path(@artwork), method: :delete, class: "btn-link btn-danger", form: { data: { turbo_confirm: "Delete this artwork? You can't undo this!" } } %>
+</p>

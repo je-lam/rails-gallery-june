@@ -1,0 +1,43 @@
+<% content_for :title, "Artworks" %>
+
+<div class="page-header">
+  <h1>Artworks</h1>
+
+  <div class="page-header-actions">
+    <%= form_with url: artworks_path, method: :get, class: "gallery-filters" do |form| %>
+      <%= form.label :artist, "Artist" %>
+      <%= form.search_field :artist, value: @artist_query, placeholder: "Search by artist name" %>
+
+      <%= form.label :sort, "Sort By" %>
+      <%= form.select :sort,
+        options_for_select(Artwork::SORT_OPTIONS.map { |value, label| [ label, value ] }, @sort),
+        {},
+        { onchange: "this.form.requestSubmit()" } %>
+
+      <%= form.submit "Search", class: "btn btn-secondary" %>
+    <% end %>
+
+    <% if authenticated? && current_user.artist %>
+      <%= link_to "Add artwork", new_account_artwork_path, class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="artwork-grid">
+  <% @artworks.each do |artwork| %>
+    <div class="artwork-card-wrapper">
+      <%= render "artworks/card", artwork: artwork, show_favorites: true %>
+      <%= render "artworks/admin_actions", artwork: artwork %>
+    </div>
+  <% end %>
+</div>
+
+<% if @artworks.empty? %>
+  <p class="empty-state">
+    <% if @artist_query.present? %>
+      No artworks found for artist matching "<%= @artist_query %>".
+    <% else %>
+      No artworks yet.
+    <% end %>
+  </p>
+<% end %>

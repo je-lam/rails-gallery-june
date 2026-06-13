@@ -1,0 +1,27 @@
+<%= form_with model: [:admin, artist], class: "form" do |form| %>
+  <% if artist.errors.any? %>
+    <div class="form-errors">
+      <%= artist.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :bio %>
+    <%= form.text_area :bio, rows: 4 %>
+  </div>
+
+  <div class="field">
+    <%= form.label :user_id, "Linked user (optional)" %>
+    <%= form.collection_select :user_id, User.order(:email_address), :id, :email_address, include_blank: "None" %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel", admin_artists_path %>
+  </div>
+<% end %>

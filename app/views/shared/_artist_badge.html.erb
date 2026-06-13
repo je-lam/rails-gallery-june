@@ -1,0 +1,5 @@
+<% if user&.artist %>
+  <span class="artist-badge" title="<%= local_assigns.fetch(:title, "Registered artist") %>">
+    <%= image_tag "art-icon.svg", class: "artist-icon", alt: "Registered artist" %>
+  </span>
+<% end %>

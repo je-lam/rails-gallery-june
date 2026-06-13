@@ -1,0 +1,17 @@
+<% if authenticated? %>
+  <% if @artwork.favorited_by?(current_user) %>
+    <%= button_to artwork_favorite_path(@artwork), method: :delete, class: "btn btn-secondary favorite-btn" do %>
+      <%= image_tag "star-yellow.svg", class: "favorite-icon", alt: "" %>
+      Unfavorite
+    <% end %>
+  <% else %>
+    <%= button_to artwork_favorite_path(@artwork), method: :post, class: "btn btn-primary favorite-btn" do %>
+      <%= image_tag "star-white.svg", class: "favorite-icon", alt: "" %>
+      Favorite
+    <% end %>
+  <% end %>
+<% else %>
+  <%= link_to "Sign in to favorite", new_session_path, class: "btn btn-secondary" %>
+<% end %>
+
+<p class="muted"><%= @artwork.favorites.count %> favorites</p>

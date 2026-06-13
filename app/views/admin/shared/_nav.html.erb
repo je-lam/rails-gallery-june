@@ -1,0 +1,15 @@
+<nav class="site-nav admin-nav">
+  <div class="nav-brand">
+    <%= link_to "Admin", admin_root_path, class: "nav-link" %>
+  </div>
+
+  <div class="nav-links">
+    <%= link_to "Dashboard", admin_root_path, class: "nav-link" %>
+    <%= link_to "Artists", admin_artists_path, class: "nav-link" %>
+    <%= link_to "Artworks", admin_artworks_path, class: "nav-link" %>
+    <%= link_to "Exhibitions", admin_exhibitions_path, class: "nav-link" %>
+    <%= link_to "Submissions", admin_exhibition_submissions_path, class: "nav-link" %>
+    <%= link_to "View Site", root_path, class: "nav-link" %>
+    <%= button_to "Sign out", session_path, method: :delete, class: "btn-link" %>
+  </div>
+</nav>

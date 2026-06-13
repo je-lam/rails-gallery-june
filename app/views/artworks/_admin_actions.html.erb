@@ -1,0 +1,14 @@
+<% if authenticated? && (artwork_owned_by_current_user?(artwork) || current_user.admin?) %>
+  <div class="artwork-admin-actions">
+    <% if artwork_owned_by_current_user?(artwork) %>
+      <%= button_to "Delete", account_artwork_path(artwork, return_to: "home"), method: :delete, class: "btn-link btn-danger", form: { data: { turbo_confirm: "Delete #{artwork.title}? This cannot be undone." } } %>
+    <% end %>
+
+    <% if current_user.admin? %>
+      <%= link_to "Edit", edit_admin_artwork_path(artwork) %>
+      <% unless artwork_owned_by_current_user?(artwork) %>
+        <%= button_to "Delete", admin_artwork_path(artwork), method: :delete, class: "btn-link btn-danger", form: { data: { turbo_confirm: "Delete #{artwork.title}? This cannot be undone." } } %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

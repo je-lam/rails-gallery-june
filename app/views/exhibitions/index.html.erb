@@ -1,0 +1,28 @@
+<% content_for :title, "Exhibitions" %>
+
+<h1>Exhibitions</h1>
+
+<div class="card-list">
+  <% @exhibitions.each do |exhibition| %>
+    <article class="card exhibition-card">
+      <%= link_to exhibition_path(exhibition), class: "exhibition-card-link" do %>
+        <h2><%= exhibition.title %></h2>
+        <% if exhibition.starts_on.present? %>
+          <p class="muted"><%= exhibition.starts_on %> – <%= exhibition.ends_on %></p>
+        <% end %>
+        <% if exhibition.description.present? %>
+          <p><%= truncate(exhibition.description, length: 120) %></p>
+        <% end %>
+      <% end %>
+      <% if authenticated? %>
+        <p class="exhibition-card-action">
+          <%= link_to "Submit your artwork", exhibition_path(exhibition) %>
+        </p>
+      <% end %>
+    </article>
+  <% end %>
+</div>
+
+<% if @exhibitions.empty? %>
+  <p class="empty-state">No exhibitions yet.</p>
+<% end %>

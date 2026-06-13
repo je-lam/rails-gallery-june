@@ -1,0 +1,15 @@
+<% if @artworks.any? %>
+  <div class="artwork-grid">
+    <% @artworks.each do |artwork| %>
+      <div class="artwork-card-wrapper">
+        <%= render "artworks/card", artwork: artwork, artwork_path: account_artwork_path(artwork), show_artist: false, exhibition_display: :submissions %>
+        <div class="artwork-card-actions">
+          <%= link_to "Edit", edit_account_artwork_path(artwork) %>
+          <%= button_to "Delete", account_artwork_path(artwork), method: :delete, class: "btn-link btn-danger", form: { data: { turbo_confirm: "Delete #{artwork.title}? This cannot be undone." } } %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="empty-state">You have not created any artworks yet.</p>
+<% end %>

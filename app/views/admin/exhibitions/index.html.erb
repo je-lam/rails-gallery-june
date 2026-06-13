@@ -1,0 +1,25 @@
+<h1>Exhibitions</h1>
+
+<p><%= link_to "New exhibition", new_admin_exhibition_path, class: "btn btn-primary" %></p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Dates</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @exhibitions.each do |exhibition| %>
+      <tr>
+        <td><%= link_to exhibition.title, admin_exhibition_path(exhibition) %></td>
+        <td><%= exhibition.starts_on %> – <%= exhibition.ends_on %></td>
+        <td class="table-actions">
+          <%= link_to "Edit", edit_admin_exhibition_path(exhibition) %>
+          <%= button_to "Delete", admin_exhibition_path(exhibition), method: :delete, class: "btn-link btn-danger", form: { data: { turbo_confirm: "Delete this exhibition?" } } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

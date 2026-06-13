@@ -1,0 +1,35 @@
+<h1><%= @exhibition.title %></h1>
+
+<% if @exhibition.starts_on.present? %>
+  <p class="muted"><%= @exhibition.starts_on %> – <%= @exhibition.ends_on %></p>
+<% end %>
+
+<% if @exhibition.description.present? %>
+  <p><%= simple_format @exhibition.description %></p>
+<% end %>
+
+<h2>Submissions</h2>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Artwork</th>
+      <th>Submitted by</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @submissions.each do |submission| %>
+      <tr>
+        <td><%= submission.artwork.title %></td>
+        <td><%= submission.submitted_by.email_address %></td>
+        <td><%= submission.status %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<p>
+  <%= link_to "Edit", edit_admin_exhibition_path(@exhibition), class: "btn btn-primary" %>
+  <%= link_to "Back", admin_exhibitions_path %>
+</p>

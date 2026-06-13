@@ -1,0 +1,25 @@
+<h1>Artworks</h1>
+
+<p><%= link_to "New artwork", new_admin_artwork_path, class: "btn btn-primary" %></p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Artist</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @artworks.each do |artwork| %>
+      <tr>
+        <td><%= link_to artwork.title, admin_artwork_path(artwork) %></td>
+        <td><%= artwork.artist.name %></td>
+        <td class="table-actions">
+          <%= link_to "Edit", edit_admin_artwork_path(artwork) %>
+          <%= button_to "Delete", admin_artwork_path(artwork), method: :delete, class: "btn-link btn-danger", form: { data: { turbo_confirm: "Delete this artwork?" } } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

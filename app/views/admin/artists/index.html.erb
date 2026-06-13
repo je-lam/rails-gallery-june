@@ -1,0 +1,25 @@
+<h1>Artists</h1>
+
+<p><%= link_to "New artist", new_admin_artist_path, class: "btn btn-primary" %></p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>User</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @artists.each do |artist| %>
+      <tr>
+        <td><%= link_to artist.name, admin_artist_path(artist) %></td>
+        <td><%= artist.user&.email_address || "—" %></td>
+        <td class="table-actions">
+          <%= link_to "Edit", edit_admin_artist_path(artist) %>
+          <%= button_to "Delete", admin_artist_path(artist), method: :delete, class: "btn-link btn-danger", form: { data: { turbo_confirm: "Delete this artist?" } } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

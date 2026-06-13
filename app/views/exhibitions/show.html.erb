@@ -1,0 +1,43 @@
+<% content_for :title, @exhibition.title %>
+
+<h1><%= @exhibition.title %></h1>
+
+<% if @exhibition.starts_on.present? %>
+  <p class="muted"><%= @exhibition.starts_on %> – <%= @exhibition.ends_on %></p>
+<% end %>
+
+<% if @exhibition.description.present? %>
+  <div class="exhibition-description">
+    <%= simple_format @exhibition.description %>
+  </div>
+<% end %>
+
+<% if authenticated? %>
+  <% if current_user.artist %>
+    <%= render "submission_form" %>
+  <% else %>
+    <section class="exhibition-submission">
+      <h2>Submit Your Artwork</h2>
+      <p><%= link_to "Set up your artist profile", edit_account_profile_path %> to submit artwork to this exhibition.</p>
+    </section>
+  <% end %>
+<% else %>
+  <section class="exhibition-submission">
+    <h2>Submit Your Artwork</h2>
+    <p><%= link_to "Sign in", new_session_path %> to submit your artwork to this exhibition.</p>
+  </section>
+<% end %>
+
+<h2>Approved Artworks</h2>
+
+<div class="artwork-grid">
+  <% @artworks.each do |artwork| %>
+    <%= render "artworks/card", artwork: artwork, heading_tag: :h3, exhibition_display: :none %>
+  <% end %>
+</div>
+
+<% if @artworks.empty? %>
+  <p class="empty-state">No approved artworks in this exhibition yet....</p>
+<% end %>
+
+<%= link_to "Back to exhibitions", exhibitions_path %>

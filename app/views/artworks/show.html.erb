@@ -1,0 +1,62 @@
+<% content_for :title, @artwork.title %>
+
+<article class="artwork-show">
+  <div class="artwork-show-header">
+    <div>
+      <h1><%= @artwork.title %></h1>
+      <p class="muted">by <%= @artwork.artist.name %></p>
+      <%= render "artworks/admin_actions", artwork: @artwork %>
+    </div>
+
+    <%= turbo_frame_tag dom_id(@artwork, :favorite) do %>
+      <%= render "artworks/favorite_button", artwork: @artwork %>
+    <% end %>
+  </div>
+
+  <% if @artwork.image.attached? %>
+    <%= image_tag @artwork.image, class: "artwork-show-image" %>
+  <% end %>
+
+  <% if @artwork.description.present? %>
+    <div class="artwork-description">
+      <%= simple_format @artwork.description %>
+    </div>
+  <% end %>
+
+  <section class="comments-section">
+    <h2>Comments (<%= @artwork.comments.count %>)</h2>
+
+    <% if authenticated? %>
+      <%= form_with model: [ @artwork, @comment ], class: "comment-form" do |form| %>
+        <div class="field">
+          <%= form.label :body, "Add a comment" %>
+          <%= form.text_area :body, rows: 3, required: true %>
+        </div>
+        <%= form.submit "Post comment", class: "btn btn-primary" %>
+      <% end %>
+    <% else %>
+      <p><%= link_to "Sign in", new_session_path %> to comment.</p>
+    <% end %>
+
+    <div class="comments-list">
+      <% @artwork.comments.order(created_at: :desc).each do |comment| %>
+        <div class="comment">
+          <div class="comment-header">
+            <span class="comment-profile">
+              <%= render "shared/artist_badge", user: comment.user %>
+              <%= user_avatar comment.user, class: "comment-avatar" %>
+              <strong><%= comment.user.email_address %></strong>
+            </span>
+            <span class="muted"><%= time_ago_in_words(comment.created_at) %> ago</span>
+            <% if authenticated? && (comment.user == current_user || current_user.admin?) %>
+              <%= button_to "Delete", artwork_comment_path(@artwork, comment), method: :delete, class: "btn-link btn-danger", form: { data: { turbo_confirm: "Delete this comment?" } } %>
+            <% end %>
+          </div>
+          <p><%= comment.body %></p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</article>
+
+<%= link_to "Back to artworks", artworks_path %>
